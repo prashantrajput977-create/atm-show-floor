@@ -3,34 +3,42 @@
    Fonts and Tesseract are cached on first use.
    Supabase traffic is never cached. */
 
-const V = 'sf-v64';
+const V = 'sf-v65';
 const SHELL = 'shell-' + V;
 const RUNTIME = 'rt-' + V;
 
 const CORE = [
   './',
   './index.html',
-  './css/app.css?b=64',
-  './js/vendor/supabase.js?b=64',
-  './js/brand.js?b=64',
-  './js/config.js?b=64',
-  './js/store.js?b=64',
-  './js/ocr.js?b=64',
-  './js/ui.js?b=64',
-  './js/views.js?b=64',
-  './js/import.js?b=64',
-  './js/app.js?b=64',
+  './css/app.css?b=65',
+  './js/vendor/supabase.js?b=65',
+  './js/brand.js?b=65',
+  './js/config.js?b=65',
+  './js/store.js?b=65',
+  './js/ocr.js?b=65',
+  './js/ui.js?b=65',
+  './js/views.js?b=65',
+  './js/import.js?b=65',
+  './js/app.js?b=65',
   './manifest.json',
-  './brand/word.svg?b=64',
-  './brand/dubai-rail.webp?b=64',
-  './brand/singapore-rail.webp?b=64',
-  './brand/antalya-rail.webp?b=64',
-  './brand/london-rail.webp?b=64',
-  './brand/fortlauderdale-rail.webp?b=64',
-  './icons/favicon.svg?b=64',
-  './icons/icon-192.png?b=64',
+  './brand/word.svg?b=65',
+  './brand/fonts.css?b=65',
+  './brand/logo-blue.png',
+  './brand/ribbon.webp',
+  './brand/carlito-latin-400-normal.woff2',
+  './brand/carlito-latin-700-normal.woff2',
+  './brand/lato-latin-400-normal.woff2',
+  './brand/lato-latin-700-normal.woff2',
+  './brand/open-sans-latin-wght-normal.woff2',
+  './brand/dubai-rail.webp?b=65',
+  './brand/singapore-rail.webp?b=65',
+  './brand/antalya-rail.webp?b=65',
+  './brand/london-rail.webp?b=65',
+  './brand/fortlauderdale-rail.webp?b=65',
+  './icons/favicon.svg?b=65',
+  './icons/icon-192.png?b=65',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png?b=64'
+  './icons/apple-touch-icon.png?b=65'
 ];
 
 self.addEventListener('install', e => {

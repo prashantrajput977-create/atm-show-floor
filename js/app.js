@@ -11,12 +11,14 @@ let pendingWalkin = false;
 
 async function boot() {
   /* the real Vervotech wordmark, inherited black from currentColor */
-  $('#authMark').innerHTML = BRAND.word;
-  $('#authMarkSm').innerHTML = BRAND.word;
-  $('#bmLogo').innerHTML = BRAND.word;
-  $('#railLogo').innerHTML = BRAND.word;
+  const LOGO = '<img src="brand/logo-blue.png" alt="">';
+  const LOCKUP = BRAND.word + '<b>Showdown</b>';
+  $('#authMark').innerHTML = LOGO;
+  $('#authMarkSm').innerHTML = LOGO;
+  $('#authLockup').innerHTML = LOCKUP;
+  $('#bmLogo').innerHTML = `<span class="lockup">${LOCKUP}</span>`;
+  $('#railLogo').innerHTML = `<span class="lockup">${LOCKUP}</span>`;
   $('.as-wm').innerHTML = BRAND.mark;
-  $('.ac-endorse').innerHTML = BRAND.endorse;
   $('#railFoot').innerHTML = BRAND.endorse;
   $('.acf-lock').innerHTML = I.lock;
   $('#li_toggle').innerHTML = I.eye;

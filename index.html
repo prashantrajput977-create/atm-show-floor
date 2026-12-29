@@ -1,34 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{document.documentElement.dataset.city=localStorage.getItem('sf_city')||'singapore'}catch(e){}</script>
+<script>try{document.documentElement.dataset.city=localStorage.getItem('sf_city')||'singapore'}catch(e){};if(self!==top)document.documentElement.classList.add('vt-embedded')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vervotech Showdown</title>
-<meta name="description" content="Vervotech show floor companion. Your meetings, card capture and deal outcomes for Arabian Travel Market.">
-<meta name="theme-color" content="#F2F0EB">
+<meta name="description" content="Vervotech show floor companion. Your meetings, card capture and deal outcomes for every trade show.">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vervotech Showdown">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/favicon.svg?b=64" type="image/svg+xml">
-<link rel="icon" href="icons/favicon-32.png?b=64" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?b=64">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/app.css?b=64">
+<link rel="icon" href="icons/favicon.svg?b=65" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png?b=65" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?b=65">
+<link rel="stylesheet" href="brand/fonts.css?b=65">
+<link rel="stylesheet" href="css/app.css?b=65">
 </head>
 <body>
 
 <!-- ============ BOOT ============ -->
-<div id="boot" style="min-height:100dvh;display:grid;place-items:center;padding:24px;background:#F2F0EB">
+<div id="boot" style="min-height:100dvh;display:grid;place-items:center;padding:24px;background:#FFFFFF">
   <div style="text-align:center">
-    <img src="brand/word.svg?b=64" alt="Vervotech" style="width:112px;height:auto;display:block;margin:0 auto 16px">
-    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#857E71;font-weight:700;font-family:'JetBrains Mono',ui-monospace,monospace">Showdown</div>
+    <img src="brand/word.svg?b=65" alt="Vervotech" style="width:112px;height:auto;display:block;margin:0 auto 16px">
+    <div style="font-size:15px;color:#5E5E66">Opening Showdown</div>
   </div>
 </div>
 
@@ -40,29 +37,22 @@
       <span class="as-wm" aria-hidden="true"></span>
       <div class="as-top">
         <div class="as-brand" id="authMark" role="img" aria-label="Vervotech"></div>
-        <div class="as-name">Showdown</div>
         <div class="as-ev" id="authEv" hidden></div>
       </div>
       <div class="as-mid">
-        <h1>Your floor,<br>in your pocket.</h1>
+        <h1>Your floor, <em>in your pocket.</em></h1>
         <p>Every meeting on your name, every card you scan, every outcome you log. Live across the team.</p>
       </div>
-      <ul class="as-list">
-        <li><span class="as-n">01</span>Your own schedule, minute by minute</li>
-        <li><span class="as-n">02</span>Scan a card, we read it for you</li>
-        <li><span class="as-n">03</span>Log the outcome before they walk off</li>
-      </ul>
-    </aside>
+      </aside>
 
     <div class="authpane">
       <div class="authcard">
         <div class="ac-brand" id="authMarkSm" role="img" aria-label="Vervotech"></div>
-        <div class="ac-name">Showdown</div>
         <div class="ac-lede">
-          <h1>Your floor,<br>in your pocket.</h1>
+          <h1>Your floor, <em>in your pocket.</em></h1>
           <p>Every meeting on your name, every card you scan, every outcome you log.</p>
         </div>
-        <div class="ac-h"><h2>Sign in to Showdown</h2><p>Vervotech field team only.</p></div>
+        <div class="ac-h"><span class="lockup lg" id="authLockup" role="img" aria-label="Vervotech Showdown"></span><h2>Sign in to Showdown</h2><p>Vervotech field team only.</p></div>
 
         <form id="loginForm" novalidate>
           <div class="field">
@@ -88,7 +78,7 @@
           <span>Works offline once you are in. Card images stay in your event only.</span>
         </div>
       </div>
-      <div class="ac-endorse" aria-label="A Juniper Group and CSI company"></div>
+      
     </div>
 
   </div>
@@ -170,14 +160,14 @@
 <input type="file" id="camPick" accept="image/*" capture="environment" hidden>
 <input type="file" id="selfiePick" accept="image/*" hidden>
 
-<script src="js/vendor/supabase.js?b=64"></script>
-<script src="js/brand.js?b=64"></script>
-<script src="js/config.js?b=64"></script>
-<script src="js/store.js?b=64"></script>
-<script src="js/ocr.js?b=64"></script>
-<script src="js/ui.js?b=64"></script>
-<script src="js/views.js?b=64"></script>
-<script src="js/import.js?b=64"></script>
-<script src="js/app.js?b=64"></script>
+<script src="js/vendor/supabase.js?b=65"></script>
+<script src="js/brand.js?b=65"></script>
+<script src="js/config.js?b=65"></script>
+<script src="js/store.js?b=65"></script>
+<script src="js/ocr.js?b=65"></script>
+<script src="js/ui.js?b=65"></script>
+<script src="js/views.js?b=65"></script>
+<script src="js/import.js?b=65"></script>
+<script src="js/app.js?b=65"></script>
 </body>
 </html>
