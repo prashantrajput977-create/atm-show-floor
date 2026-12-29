@@ -1330,16 +1330,20 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ---------------- single sign-in from Revenue 360 ---------------- */
-const HUB = 'https://revenue360.vervotechtools.com';
+const HUBS = ['https://revenue360.vervotechtools.com', 'https://revenue-360.onrender.com'];
+let hub = null;
 const booted = boot();
 async function unsent() {
   if (((await IDB.qAll()) || []).length) { try { await Store.flush(); } catch (e) { /* offline */ } }
   return ((await IDB.qAll()) || []).length > 0;
 }
 if (window.parent !== window) {
-  const say = m => window.parent.postMessage({ suite: true, tool: 'showdown', ...m }, HUB);
+  const around = location.ancestorOrigins && location.ancestorOrigins[0];
+  if (HUBS.includes(around)) hub = around;
+  const say = m => (hub ? [hub] : HUBS).forEach(o => window.parent.postMessage({ suite: true, tool: 'showdown', ...m }, o));
   addEventListener('message', async e => {
-    if (e.origin !== HUB || e.source !== window.parent || !e.data || !e.data.suite) return;
+    if (!HUBS.includes(e.origin) || e.source !== window.parent || !e.data || !e.data.suite) return;
+    hub = e.origin;
     await booted;
     try {
       if (e.data.type === 'who') { const s = await Store.getSession(); say({ type: 'who', email: s && s.user ? s.user.email : null }); }
