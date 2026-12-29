@@ -3,26 +3,26 @@
    Fonts and Tesseract are cached on first use.
    Supabase traffic is never cached. */
 
-const V = 'sf-v65';
+const V = 'sf-v66';
 const SHELL = 'shell-' + V;
 const RUNTIME = 'rt-' + V;
 
 const CORE = [
   './',
   './index.html',
-  './css/app.css?b=65',
-  './js/vendor/supabase.js?b=65',
-  './js/brand.js?b=65',
-  './js/config.js?b=65',
-  './js/store.js?b=65',
-  './js/ocr.js?b=65',
-  './js/ui.js?b=65',
-  './js/views.js?b=65',
-  './js/import.js?b=65',
-  './js/app.js?b=65',
+  './css/app.css?b=66',
+  './js/vendor/supabase.js?b=66',
+  './js/brand.js?b=66',
+  './js/config.js?b=66',
+  './js/store.js?b=66',
+  './js/ocr.js?b=66',
+  './js/ui.js?b=66',
+  './js/views.js?b=66',
+  './js/import.js?b=66',
+  './js/app.js?b=66',
   './manifest.json',
-  './brand/word.svg?b=65',
-  './brand/fonts.css?b=65',
+  './brand/word.svg?b=66',
+  './brand/fonts.css?b=66',
   './brand/logo-blue.png',
   './brand/ribbon.webp',
   './brand/carlito-latin-400-normal.woff2',
@@ -30,15 +30,15 @@ const CORE = [
   './brand/lato-latin-400-normal.woff2',
   './brand/lato-latin-700-normal.woff2',
   './brand/open-sans-latin-wght-normal.woff2',
-  './brand/dubai-rail.webp?b=65',
-  './brand/singapore-rail.webp?b=65',
-  './brand/antalya-rail.webp?b=65',
-  './brand/london-rail.webp?b=65',
-  './brand/fortlauderdale-rail.webp?b=65',
-  './icons/favicon.svg?b=65',
-  './icons/icon-192.png?b=65',
+  './brand/dubai-rail.webp?b=66',
+  './brand/singapore-rail.webp?b=66',
+  './brand/antalya-rail.webp?b=66',
+  './brand/london-rail.webp?b=66',
+  './brand/fortlauderdale-rail.webp?b=66',
+  './icons/favicon.svg?b=66',
+  './icons/icon-192.png?b=66',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png?b=65'
+  './icons/apple-touch-icon.png?b=66'
 ];
 
 self.addEventListener('install', e => {

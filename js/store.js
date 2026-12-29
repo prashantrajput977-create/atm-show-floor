@@ -148,6 +148,13 @@ async function signOut() {
   /* replace, not reload, so a back swipe cannot land on the signed-in page */
   try { location.replace(location.pathname); } catch (e) { location.reload(); }
 }
+/* Revenue 360 hands over a one-time token; this device then has its own session */
+async function signInWithToken(token_hash) {
+  const { data, error } = await SB.auth.verifyOtp({ token_hash, type: 'magiclink' });
+  if (error) throw error;
+  S.session = data.session;
+  return data;
+}
 async function getSession() {
   const { data } = await SB.auth.getSession();
   S.session = data.session || null;
@@ -160,8 +167,11 @@ async function loadMe() {
   if (!uid) return null;
   const { data, error } = await SB.from('ev_members').select('*').eq('user_id', uid).maybeSingle();
   if (error) throw error;
-  S.me = data;
-  return data;
+  /* the People page in Revenue 360 decides who gets in */
+  const acc = await SB.from('suite_access').select('showdown').eq('user_id', uid).maybeSingle();
+  if (acc.error) throw acc.error;
+  S.me = acc.data && acc.data.showdown && data && data.is_active ? data : null;
+  return S.me;
 }
 
 async function loadAll({ fromCache = true } = {}) {
@@ -710,7 +720,7 @@ setInterval(() => { if (navigator.onLine && S.pending) flush(); }, 20000);
 
 window.Store = {
   SB, bus, S, IDB, uuid,
-  signIn, signOut, getSession, loadMe, loadAll, loadEventData, resume, switchEvent,
+  signIn, signInWithToken, signOut, getSession, loadMe, loadAll, loadEventData, resume, switchEvent,
   updateMeeting, addMeeting, saveLead, updateLead, deleteLead, addEvent, log,
   flush, thumb, ocrCheck, ocrRemote, deleteMeeting, resetEvent, CLEAR,
   saveMedia, clearMedia, voiceCheck, transcribe, heartbeat, loadRoster, isAdmin
