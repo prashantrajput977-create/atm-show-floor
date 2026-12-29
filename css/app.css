@@ -137,9 +137,11 @@ a { color: var(--brand-2); text-decoration: none; }
 }
 .brandmark:active { transform: scale(.97); opacity: .8 }
 .brandmark .bm-t { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px }
+.brandmark .bm-1 .lockup { max-width: 100%; }
 .brandmark .bm-1 { display: block; color: var(--tx); line-height: 0 }
 .brandmark .bm-1 svg { height: 18px; width: auto; max-width: none }
 .brandmark .bm-2 {
+  max-width: 100%;
   font-family: var(--ff-mono);
   font-size: 9px; color: var(--tx-3); letter-spacing: .11em; text-transform: uppercase;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
